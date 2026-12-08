@@ -207,46 +207,118 @@
 
 
 // EmailJS Initialization
-(function () {
-  emailjs.init('fqG6NfrLG9644WIwd');
-})();
+// (function () {
+//   emailjs.init('fqG6NfrLG9644WIwd');
+// })();
 
 // Contact Form — EmailJS submission with in-page status feedback
+// document.addEventListener('DOMContentLoaded', function () {
+//   var form = document.getElementById('contact-form');
+//   var statusEl = document.getElementById('form-status');
+//   var submitBtn = document.getElementById('contact-submit-btn');
+
+//   if (!form) return;
+
+//   form.addEventListener('submit', function (event) {
+//     event.preventDefault();
+
+//     // Basic client-side validation
+//     if (!form.checkValidity()) {
+//       form.reportValidity();
+//       return;
+//     }
+
+//     // Disable button while sending
+//     submitBtn.disabled = true;
+//     submitBtn.querySelector('span').textContent = 'Sending…';
+//     statusEl.textContent = '';
+//     statusEl.className = 'form-status mt-3';
+
+//     emailjs.sendForm('service_cpai3x4', 'template_b5miq05', form)
+//       .then(function () {
+//         statusEl.textContent = '✓ Message sent successfully! I\'ll get back to you shortly.';
+//         statusEl.className = 'form-status mt-3 success';
+//         form.reset();
+//       })
+//       .catch(function () {
+//         statusEl.textContent = '✗ Failed to send message. Please email me directly at contact@riddikshrestha.com.np';
+//         statusEl.className = 'form-status mt-3 error';
+//       })
+//       .finally(function () {
+//         submitBtn.disabled = false;
+//         submitBtn.querySelector('span').textContent = 'Send Message';
+//       });
+//   });
+// });
+
+// ---------- EmailJS ----------
+var EMAILJS_PUBLIC_KEY = 'fqG6NfrLG9644WIwd';
+var EMAILJS_SERVICE_ID = 'service_cpai3x4';
+var EMAILJS_TEMPLATE_ID = 'template_b5miq05';
+var FALLBACK_EMAIL = 'contact@riddhikshrestha.com.np'; // double-check spelling
+
 document.addEventListener('DOMContentLoaded', function () {
   var form = document.getElementById('contact-form');
   var statusEl = document.getElementById('form-status');
   var submitBtn = document.getElementById('contact-submit-btn');
-
   if (!form) return;
+
+  var btnLabel = submitBtn.querySelector('span');
+  var lastSent = 0;
+
+  if (typeof emailjs !== 'undefined') {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); // works in SDK v3.11+/v4
+  }
+
+  // Honeypot field (hidden from humans, bots tend to fill it)
+  var trap = document.createElement('input');
+  trap.type = 'text';
+  trap.name = 'website';
+  trap.tabIndex = -1;
+  trap.autocomplete = 'off';
+  trap.setAttribute('aria-hidden', 'true');
+  trap.style.cssText = 'position:absolute;left:-9999px;opacity:0;height:0;width:0;';
+  form.appendChild(trap);
+
+  function setStatus(msg, type) {
+    statusEl.textContent = msg;
+    statusEl.className = 'form-status mt-3' + (type ? ' ' + type : '');
+  }
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
 
-    // Basic client-side validation
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
     }
+    if (trap.value) return; // bot detected, silently ignore
+    if (typeof emailjs === 'undefined') {
+      setStatus('✗ Email service failed to load. Please email me at ' + FALLBACK_EMAIL, 'error');
+      return;
+    }
+    if (Date.now() - lastSent < 30000) {
+      setStatus('Please wait a few seconds before sending another message.', 'error');
+      return;
+    }
 
-    // Disable button while sending
     submitBtn.disabled = true;
-    submitBtn.querySelector('span').textContent = 'Sending…';
-    statusEl.textContent = '';
-    statusEl.className = 'form-status mt-3';
+    btnLabel.textContent = 'Sending…';
+    setStatus('', '');
 
-    emailjs.sendForm('service_cpai3x4', 'template_b5miq05', form)
+    emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, form)
       .then(function () {
-        statusEl.textContent = '✓ Message sent successfully! I\'ll get back to you shortly.';
-        statusEl.className = 'form-status mt-3 success';
+        lastSent = Date.now();
+        setStatus("✓ Message sent successfully! I'll get back to you shortly.", 'success');
         form.reset();
       })
-      .catch(function () {
-        statusEl.textContent = '✗ Failed to send message. Please email me directly at contact@riddikshrestha.com.np';
-        statusEl.className = 'form-status mt-3 error';
+      .catch(function (err) {
+        console.error('EmailJS error:', err);
+        setStatus('✗ Failed to send. Please email me directly at ' + FALLBACK_EMAIL, 'error');
       })
       .finally(function () {
         submitBtn.disabled = false;
-        submitBtn.querySelector('span').textContent = 'Send Message';
+        btnLabel.textContent = 'Send Message';
       });
   });
 });
