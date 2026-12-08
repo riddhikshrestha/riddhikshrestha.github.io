@@ -1370,3 +1370,48 @@ textarea.form-control {
     word-break: break-word;
   }
 }
+
+/*Contact and Mailing Address*/
+#contact p {
+  font-family: var(--font-body);
+  font-size: 0.935rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+}
+
+
+#contact tt {
+  font-family: var(--font-body);
+  font-size: inherit;
+}
+
+#contact p a {
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--t-fast);
+}
+
+#contact p a:hover {
+  color: var(--accent-primary);
+}
+
+/* "Mailing Address" sub-heading  */
+#contact h5 {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  margin: 1.75rem 0 0.5rem;
+}
+
+#contact hr {
+  border: 0;
+  border-top: 1px solid var(--border-base);
+  opacity: 1;
+  margin: 0 0 1rem;
+}
