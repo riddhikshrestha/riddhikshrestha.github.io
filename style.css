@@ -1374,7 +1374,7 @@ textarea.form-control {
 /*Contact and Mailing Address*/
 #contact p {
   font-family: var(--font-body);
-  font-size: 0.935rem;
+  font-size: 0.830rem;
   color: var(--text-secondary);
   line-height: 1.8;
   margin-bottom: 1.25rem;
