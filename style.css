@@ -2,7 +2,7 @@
 html { scroll-behavior: smooth; }
 body { font-family: "Hanken Grotesk", sans-serif; color: #000; background: #fbf8f4; font-size: 16px; line-height: 1.55; }
 a { color: inherit; text-decoration: none; }
-a:hover { color: #8b5a3c; }
+a:hover { color: #bdc1c4; }
 a:focus-visible, button:focus-visible { outline: 3px solid #8a4f2a; outline-offset: 2px; }
 ul { list-style: none; }
 .wrap { width: min(1000px, 100% - 32px); margin: 0 auto; }
@@ -13,18 +13,18 @@ ul { list-style: none; }
 .brand { font-size: 17px; font-weight: 700; margin-right: 32px; padding-bottom: 4px; border-bottom: 3px solid #8b5a3c; }
 #menu { display: flex; gap: 22px; padding-bottom: 8px; font-size: 15px; }
 #menu a { display: block; padding-bottom: 4px; border-bottom: 3px solid transparent; }
-#menu a:hover, #menu a.active { color: #8b5a3c; border-color: #8b5a3c; }
+#menu a:hover, #menu a.active { color: #bdc1c4; border-color: #bdc1c4; }
 .menu-btn { display: none; margin-left: auto; background: none; border: 0; font-size: 20px; color: inherit; cursor: pointer; }
 
 /* Sidebar */
 .layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 44px; padding: 24px 0 36px; align-items: start; }
 aside { text-align: center; }
-.avatar { display: block; width: 160px; height: 160px; margin: 0 auto; object-fit: cover; border: 2px solid #b08060; border-radius: 50%; padding: 4px; }
+.avatar { display: block; width: 160px; height: 160px; margin: 0 auto; object-fit: cover; border: 2px solid #bdc1c4; border-radius: 50%; padding: 4px; }
 .name { font-size: 17px; margin: 8px 0 4px; }
 .role { font-size: 14px; line-height: 1.45; margin-bottom: 12px; }
 .links { display: inline-block; text-align: left; font-size: 14px; line-height: 1.4; }
 .links li { margin-bottom: 6px; }
-.links i { width: 18px; margin-right: 6px; color: #8b5a3c; }
+.links i { width: 18px; margin-right: 6px; color: #bdc1c4; }
 .links a { overflow-wrap: anywhere; }
 
 /* Content */
