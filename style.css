@@ -95,3 +95,6 @@ main li { margin-bottom: 8px; }
 
 /* One text size for sidebar and content */
 body, .role, .links, .date, #menu { font-size: 15px; }
+
+/* Menu hover: grey underline, text colour unchanged */
+#menu a:hover:not(.active) { color: inherit; border-color: #bdc1c4; }
