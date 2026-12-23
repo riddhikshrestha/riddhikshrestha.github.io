@@ -98,3 +98,17 @@ body, .role, .links, .date, #menu { font-size: 15px; }
 
 /* Menu hover: grey underline, text colour unchanged */
 #menu a:hover:not(.active) { color: inherit; border-color: #bdc1c4; }
+
+/* Grey underlines */
+.brand, #menu a.active { border-bottom-color: #bdc1c4; }
+#menu a.active, .brand:hover { color: #000; }
+main p a { border-bottom-color: #bdc1c4; }
+
+/* Sidebar icons in their usual colours */
+.links i { color: #000; }
+.links .fa-file-pdf { color: #e2231a; }
+.links .fa-github { color: #181717; }
+.links .fa-linkedin { color: #0a66c2; }
+.links .fa-youtube { color: #ff0000; }
+.links .fa-facebook { color: #1877f2; }
+.links .fa-medium { color: #000; }
