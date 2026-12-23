@@ -92,3 +92,6 @@ main li { margin-bottom: 8px; }
   main ul { padding-left: 20px; }
   .layout { padding: 24px 0 40px; }
 }
+
+/* One text size for sidebar and content */
+body, .role, .links, .date, #menu { font-size: 15px; }
