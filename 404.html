@@ -12,6 +12,12 @@
       window.location.replace(rootUrl);
     })();
   </script>
+
+  <script>
+  var page = location.pathname.replace(/\//g, '');
+  if (['about', 'experience', 'research', 'projects', 'teaching', 'skills', 'education', 'contact'].indexOf(page) > -1) location.replace('/?s=' + page);
+  </script>
+  
 </head>
 <body>
 </body>
