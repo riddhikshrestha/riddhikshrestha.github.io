@@ -72,3 +72,23 @@ main li { margin-bottom: 8px; }
   .layout { grid-template-columns: minmax(0, 1fr); row-gap: 32px; padding-top: 28px; }
   .links li { margin-bottom: 6px; }
 }
+
+/* Underline only as wide as the menu word (tablet and phone) */
+@media (max-width: 1000px) {
+  #menu { align-items: flex-start; gap: 8px; padding: 10px 0 12px; }
+  #menu a { display: inline-block; padding: 4px 0; }
+  .menu-btn { width: 44px; height: 44px; }
+  .topbar { max-height: 100vh; overflow-y: auto; }
+}
+
+/* Phone reading sizes */
+@media (max-width: 700px) {
+  body { font-size: 16px; line-height: 1.65; overflow-wrap: break-word; }
+  .wrap { width: calc(100% - 32px); }
+  .nav { min-height: 58px; padding-top: 8px; }
+  h1 { font-size: 24px; margin-bottom: 14px; }
+  h2.title { font-size: 20px; margin: 36px 0 16px; }
+  h3 { font-size: 17px; margin-top: 22px; }
+  main ul { padding-left: 20px; }
+  .layout { padding: 24px 0 40px; }
+}
